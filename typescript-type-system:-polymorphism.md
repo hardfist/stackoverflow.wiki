@@ -152,7 +152,7 @@ function printAll(strs: string | string[] | null) {
 ```
 * truth narrowing
 除了`0`|`NaN`|`""`|`0n`|`null`|`undefined`如下几个value为falsy value，其他都是truth value，ts可以通过truth 判定来进行narrowing
-```
+```ts
 function printAll(strs: string | string[] | null|undefined) {
     if (strs) {
       if(typeof strs === 'object'){ // 这里的strs被收敛到truthy value即 string | string[]
@@ -168,7 +168,7 @@ function printAll(strs: string | string[] | null|undefined) {
 }
 ```
 * equality narrowing
-```
+```ts
 function foo(x: string | number, y: string | boolean) {
     if (x === y) {
         // 通过相等判定，x和y只能都为string
@@ -186,7 +186,7 @@ function foo(x: string | number, y: string | boolean) {
 }
 ```
 * instance narrowing
-```
+```ts
 function logValue(x: Date | string) {
     if (x instanceof Date) {
         console.log(x.toUTCString());
@@ -199,7 +199,7 @@ function logValue(x: Date | string) {
 }
 ```
 * assignment narrowing
-```
+```ts
 function foo() {
     let x: string | number | boolean;
 
