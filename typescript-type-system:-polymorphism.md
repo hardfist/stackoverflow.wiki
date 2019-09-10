@@ -340,12 +340,23 @@ console.log(depth(root))
 ### f-bounded polymorphism
 
 
-## subtyping （子类型）
+## subtyping polymorphism（子类型）
+### soundness && completeness
+在类型系统中
+* `soundness`指type checker能够捕捉所有的在运行时可能发生的error，这可能reject一些运行时不会发生error的代码
+* `completeness`指type checker只捕获运行时可能发生error的代码，这可能导致有一些运行时可能产生error的代码，运行时无法捕获
+理想的情况当然是type checker即是sound也是complete，但这是不可能实现的，只能在两者中国做tradeoff，事实上typescript即不sound也不completeness。事实上受限于javascript 的本身缺陷，基于javascript的type checker几乎不可能做到sound，理由如下
+
+> A fully-sound type system built on top of existing JS syntax is simply a fool's errand; it cannot be done in a way that produces a usable programming language. Even Flow doesn't do this (people will claim that it's sound; it isn't; they make trade-offs in this area as well).
+JS runtime behavior is extremely hostile toward producing a usable sound type system. Getters can return a different value each time they're invoked. The valueOf and toString functions are allowed to do literally anything they want; it's possible that the expression x + y produces a nondeterministic type due to this. The delete operator has side effects which are extremely difficult to describe with a type system. Arrays can be sparse. An object with a own property of type undefined behaves differently from an object with a prototype property of the same value. What could even be done about code like const x = { ["to" + "String"]: 42 } + "oops"; (disallow all computed property names? disallow all primitive values? disallow operator + except when you've... done what, exactly)?
+### structural typing && nominal typing
 ### depth subtyping
 ### width subtyping
 
 ## bounded parametric polymorphism
-
+typescript同时支持subtyping和generic，如何选择使用generic还是subtyping
+* subtyping可能需要类型转换
+* 
 ## assignment 赋值兼容性
 
 
