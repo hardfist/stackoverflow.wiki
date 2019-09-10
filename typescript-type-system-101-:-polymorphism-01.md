@@ -579,6 +579,7 @@ employee_list[0].department.toUpperCase();
 而flow的数组是invariant则更为安全
 ### type variance
 简单介绍下各种type variance
+
 我们有三个类
 ```
 class Noun {x:string}
