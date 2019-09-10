@@ -1,0 +1,58 @@
+## ad hoc polymorphism （重载）
+js因为是动态类型，本身不需要支持重载，直接对参数进行类型判断即可，但是ts为了保证类型安全，支持了函数签名的类型重载，即多个overload signatures和一个implementation signatures
+
+```ts
+function add(x:string,y:string):string;
+function add(x:number, y:number):number;
+
+
+function add(x:string|number, y: number|string): number | string{
+  if(typeof x === 'string'){
+    return x + ',' + y;
+  }else {
+    return x.toFixed() + (y as number).toFixed(); 
+   // 很不幸，ts暂时不支持对函数重载后续参数的narrowing操作，如这里对x做了type narrowing但是对y没有做narrowing，需要手动的y做type assert操作
+   见https://github.com/Microsoft/TypeScript/issues/22609
+  }
+}
+let x = add(1,2) // string
+let y = add(2,3) // number
+```
+> 实现重载有几个注意点
+* 因为implementation signatures对外是不可见的，当我们实现重载时，通常需要定义两个以上的overload signatures
+```
+function add(x:string,y:string):string;
+function add(x:number, y:number):number;
+
+
+
+
+function add(x:string|number|Function, y: number|string): number | string{
+  if(typeof x === 'string'){
+    return x + ',' + y;
+  }else {
+   return 1;
+  }
+}
+let x = add(1,2)
+let z = add(() => {},1) // 报错，implementation的signature不可见
+```
+* implementation signature和 overload signature必须兼容，否则会 type check error
+如下 [implementation 和 overload 不兼容](http://www.typescriptlang.org/play/#code/GYVwdgxgLglg9mABAQwCaoBQA8BcBnKAJxjAHMAaAT3yJNIEobiyBuAKFElgRXWxzAgAtgCMApoXKJqg0RMazxhdm1Udw0eEjSZcBZhWk5EiiQB99dRieFLEZxJbIBvNokQxgGKJQAOYuGBELEQAXnDEAHInUkj6V3d3QjEoEEIkEIBqKPJIxGzKdncAXzEAGzwxRASklLSkAEYixGK2VrKU4LDeTAbyACZ6IA)
+```
+function add(x:string,y:string):string;
+function add(x:number, y:number):number; // 报错，implementation没有实现该overload signatue
+
+function add(x:string, y: number|string): number | string{
+  if(typeof x === 'string'){
+    return x + ',' + y;
+  }else {
+   return 1;
+  }
+}
+let x = add(1,2)
+```
+## parametric polymorphism （泛型）
+
+## subtyping （子类型）
+
