@@ -1,4 +1,8 @@
-
+在编程语言和类型论中，polymorphism指为不同的数据类型的实体提供统一的接口。
+最常见的polymorphism包括
+* ad hoc: 为一组独立的类型定义一个公共的接口，函数重载是常见的一种ad hoc polymorphism
+* subtyping: 如果S是T的subtype，那么任何使用T类型对象的环境中，都可以安全的使用S类型的对象
+* parametric polymorphism: 即我们一般所说的泛型，声明与定义函数、复合类型、变量时不指定其具体的类型，而把这部分类型作为参数使用，使得该定义对各种具体的类型都适用。
 ## ad hoc polymorphism （重载）
 js因为是动态类型，本身不需要支持重载，直接对参数进行类型判断即可，但是ts为了保证类型安全，支持了函数签名的类型重载，即多个overload signatures和一个implementation signatures
 
