@@ -385,7 +385,20 @@ So far, we’ve used “compatible”, which is not a term defined in the langua
 > Different places in the language use one of the two compatibility mechanisms, depending on the situation. For practical purposes, type compatibility is dictated by assignment compatibility, even in the cases of the implements and extends clauses.
 
 ### structural assignability
-由于ts暂时不支持nominal subtyping, 我们主要讨论structural，重点讨论object和function的subtyping问题
+由于ts暂时不支持nominal subtyping, 我们主要讨论structural subtyping问题.
+#### primitive type
+对于primitive type，类型检查很简单
+```
+function isAssignableTo(source: Type, target: Type): boolean {
+  return source === target;
+}
+```
+这里的Type可以是null| string | number | Date | Regex 等基本类型，我们只需要直接比较两者的类型是否相等即可,为了简化讨论
+我们定义`==>`来表示 isAssignableTo，如下
+```
+number ==> number
+```
+
 
 ### width subtyping
 
