@@ -23,10 +23,6 @@ let y = add(2,3) // number
 ```
 function add(x:string,y:string):string;
 function add(x:number, y:number):number;
-
-
-
-
 function add(x:string|number|Function, y: number|string): number | string{
   if(typeof x === 'string'){
     return x + ',' + y;
@@ -35,7 +31,7 @@ function add(x:string|number|Function, y: number|string): number | string{
   }
 }
 let x = add(1,2)
-let z = add(() => {},1) // 报错，implementation的signature不可见
+let z = add(() => {},1) // 报错，implementation的signature不可见，即使implementation的signaure定义了function但是overload没定义，所以type check error
 ```
 * implementation signature和 overload signature必须兼容，否则会 type check error
 如下 [implementation 和 overload 不兼容](http://www.typescriptlang.org/play/#code/GYVwdgxgLglg9mABAQwCaoBQA8BcBnKAJxjAHMAaAT3yJNIEobiyBuAKFElgRXWxzAgAtgCMApoXKJqg0RMazxhdm1Udw0eEjSZcBZhWk5EiiQB99dRieFLEZxJbIBvNokQxgGKJQAOYuGBELEQAXnDEAHInUkj6V3d3QjEoEEIkEIBqKPJIxGzKdncAXzEAGzwxRASklLSkAEYixGK2VrKU4LDeTAbyACZ6IA)
