@@ -622,12 +622,27 @@ method(new SanFrancisco()); // okay
 bivarance即接受supertype也接受subtype
 事实上flow对于对象属性和数组都是invariant的，而ts对于对象和数组都是coviant的
 
+### function subtyping
+ts2.6之前对于参数是bivariant的，参数协变其实会产物问题，逆变则没有问题
+```
+function dist1(p:{x:number,y:number}){
+  return p.x+p.y
+}
+function dist2(p:{x:number,y:number,z:number}){
+  return p.x + p.y + p.z
+}
+
+let f: typeof dist1 = dist2;
+let g: typeof dist2 = dist1;
+console.log(g({x:1,y:2,z:3})// ok
+console.log(f({x:1,y:2})) // 结果为NaN,因为 p.z为undefined
+```
+因此ts在2.6之后，在开启strictFunctionTypes=true的情况下，函数参数变为了contravariant了则更加安全了。
 ## bounded parametric polymorphism
 typescript同时支持subtyping和generic，如何选择使用generic还是subtyping
 * subtyping可能需要类型转换
 * 
 ## assignment 赋值兼容性
-
 
 ### typescript仍然不支持的功能
 #### refinement types  pr见https://github.com/microsoft/TypeScript/pull/29317
