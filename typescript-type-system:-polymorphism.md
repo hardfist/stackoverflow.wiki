@@ -160,6 +160,7 @@ function printAll(strs: string | string[] | null|undefined) {
         }
      }
     }
+    // 由于""为string但是为falsy，所以这里的str为string | null
     else if (typeof strs === "string") {
         console.log(strs)
     }
