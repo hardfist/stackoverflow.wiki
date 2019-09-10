@@ -660,7 +660,37 @@ function add2(x:number,y:number,z:number){
 let f1: typeof add2 = add1; // ok，because [number,number,number] => [number,number]  and function contravariant
 let f2: typeof add1 = add2; // error
 ```
+我们再考虑返回值
+```ts
+function f(): {x:number,y:number}{
+  return {x:1,y:2}
+}
+function g(): {x:number,y:number,z:number}{
+  return {x:1,y:2,z:3}
+}
 
+let a: typeof f = g;
+let b: typeof g = f;
+
+a().x // ok
+b().z // error
+```
+我们可以看到对于函数返回值应该设计为协变，这里flow和ts都是采用协变，不同的是ts在这里又做了个特殊的处理，考虑如下代码
+```
+let t = {x:1,y:2,z:3};
+function f(): void{
+  
+}
+function g(): string{
+  return 'a'
+}
+
+let a: typeof f = g; // should error but ok
+
+const res = a(); 
+
+```
+这里虽然void 既不是string的subtype又不是supertype，但是这里仍然能够通过检查，这里ts故意为之见https://github.com/Microsoft/TypeScript/wiki/FAQ#why-are-functions-returning-non-void-assignable-to-function-returning-void， 但在flow里是通不过类型检查的
 ## bounded parametric polymorphism
 typescript同时支持subtyping和generic，如何选择使用generic还是subtyping
 
