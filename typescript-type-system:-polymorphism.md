@@ -705,12 +705,4 @@ typescript同时支持subtyping和generic，如何选择使用generic还是subty
 
 
 
-* subtyping可能需要类型转换
-* 
-## assignment 赋值兼容性
-
-### typescript仍然不支持的功能
-#### refinement types  pr见https://github.com/microsoft/TypeScript/pull/29317
-一个常见的场景
-
 
