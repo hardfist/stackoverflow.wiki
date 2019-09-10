@@ -485,7 +485,7 @@ References:
 ```
 但是ts尚未支持exact types,有相关pr https://github.com/microsoft/TypeScript/pull/28749
 ts采取了另外一种方式来处理exact type的问题
-ts对于object literal type进行了EPC(exact property check)
+ts对于object literal type进行了EPC(excess property check)
 下述代码实际上是会报错的
 ```
 function assign(x:{name: string}, y:{age: number}){
@@ -494,6 +494,15 @@ function assign(x:{name: string}, y:{age: number}){
 const x = {name: 'yj'}
 const y = {age: 20, name: 'override'}
 assign(x, {age: 20, name: 'override'}) //我们不希望x的name被y的name覆盖掉，所以期望这里ts报错
+```
+如果我们不希望进行ECF，则可以通过将object literal 赋值给变量来绕过ECF，因为ECF只适用于object literal
+```
+function assign(x:{name: string}, y:{age: number}){
+  return Object.assign({},x,y);
+}
+const x = {name: 'yj'}
+const y = {age: 20, name: 'override'}
+assign(x, y) // 绕过ecf检查
 ```
 
 
