@@ -20,7 +20,7 @@ let y = add(2,3) // number
 ```
 > 实现重载有几个注意点
 * 因为implementation signatures对外是不可见的，当我们实现重载时，通常需要定义两个以上的overload signatures
-```
+```ts
 function add(x:string,y:string):string;
 function add(x:number, y:number):number;
 function add(x:string|number|Function, y: number|string): number | string{
@@ -35,7 +35,7 @@ let z = add(() => {},1) // 报错，implementation的signature不可见，即使
 ```
 * implementation signature和 overload signature必须兼容，否则会 type check error
 如下 [implementation 和 overload 不兼容](http://www.typescriptlang.org/play/#code/GYVwdgxgLglg9mABAQwCaoBQA8BcBnKAJxjAHMAaAT3yJNIEobiyBuAKFElgRXWxzAgAtgCMApoXKJqg0RMazxhdm1Udw0eEjSZcBZhWk5EiiQB99dRieFLEZxJbIBvNokQxgGKJQAOYuGBELEQAXnDEAHInUkj6V3d3QjEoEEIkEIBqKPJIxGzKdncAXzEAGzwxRASklLSkAEYixGK2VrKU4LDeTAbyACZ6IA)
-```
+```ts
 function add(x:string,y:string):string;
 function add(x:number, y:number):number; // 报错，implementation没有实现该overload signatue
 
@@ -49,7 +49,7 @@ function add(x:string, y: number|string): number | string{
 let x = add(1,2)
 ```
 * overload signature的类型不会合并，只能resolve到一个
-```
+```ts
 function len(s: string): number;
 function len(arr: any[]): number;
 function len(x: any) {
@@ -59,7 +59,15 @@ function len(x: any) {
 len(""); // OK
 len([0]); // OK
 let t = Math.random() > 0.5 ? "hello" : [0]
-len(t); 这里的t是string|number[]但是仍然check error
+len(t); // 这里的t是string|number[]但是仍然check error
+```
+因此这里就不要用重载了，直接用union type吧
+```ts
+function len(x: any[] | string) {
+  return x.length;
+}
+let t = Math.random() > 0.5 ? "hello" : [0]
+len(t); // 没问题了
 ```
 ## parametric polymorphism （泛型）
 
