@@ -115,7 +115,9 @@ function method(value: { prop?: string }) {
 }
 ```
 flow和ts在这里采用了两种策略，ts更加乐观，默认函数没有副作用，这可能导致runtime error,但是flow更加悲观，默认存在副作用，导致typecheck error这可能导致很多无谓的判断，一个倾向于completeness，一个倾向于sound
-其他方式，支持副作用标注，如果我们可以标注函数的副作用，就可以得到更合理的type check
+
+#### 副作用标注
+支持副作用标注，如果我们可以标注函数的副作用，就可以得到更合理的type check
 ```ts
 function fn(arg: { x: string | null }) {
     if (arg.x !== null) {
