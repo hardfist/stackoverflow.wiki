@@ -48,6 +48,19 @@ function add(x:string, y: number|string): number | string{
 }
 let x = add(1,2)
 ```
+* overload signature的类型不会合并，只能resolve到一个
+```
+function len(s: string): number;
+function len(arr: any[]): number;
+function len(x: any) {
+  return x.length;
+}
+
+len(""); // OK
+len([0]); // OK
+let t = Math.random() > 0.5 ? "hello" : [0]
+len(t); 这里的t是string|number[]但是仍然check error
+```
 ## parametric polymorphism （泛型）
 
 ## subtyping （子类型）
