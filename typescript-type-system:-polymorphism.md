@@ -514,7 +514,29 @@ employee.who.department.toUpperCase(); // runtime error
 这里出错的根源在于person和employee是mutable的，如果他们是immutable的，那么person.who = new Person
 这步操作就会被禁止，也就不会导致runtime error,结论就是在mutation情况下，depth subtyping 会导致unsound
 
-事实上typescript
+事实上typescript不仅仅是object 是covaraint的，数组也是covariant的，同样会导致runtime error
+```ts
+class Person {
+  name: string
+  constructor() {
+    this.name = 'person'
+  }
+
+}
+class Employee extends Person {
+  constructor(public department: string) {
+    super();
+  }
+}
+
+let  person_list: Person[] = [];
+let  employee_list: Employee[] = [];
+person_list = employee_list;
+
+person_list[0] = new Person;
+employee_list[0].department.toUpperCase();
+```
+而flow的数组是invariant则更为安全
 ### type variance
 
 ## bounded parametric polymorphism
