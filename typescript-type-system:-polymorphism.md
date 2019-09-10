@@ -394,13 +394,64 @@ function isAssignableTo(source: Type, target: Type): boolean {
 }
 ```
 这里的Type可以是null| string | number | Date | Regex 等基本类型，我们只需要直接比较两者的类型是否相等即可,为了简化讨论
-我们定义`==>`来表示 isAssignableTo，如下
+我们定义`=>`来表示 isAssignableTo，如下
 ```
-number ==> number
+target => source
 ```
-
+这里的target为subtype, source为 supertype
+对于primitive type，=>可以等价于==,但是对于ts还支持其他复杂类型，此时=>和==就不等价了,如
+* structural types
+* union type ,intersect types
+* literal type , enum type
+* generic type
 
 ### width subtyping
+对于structual types，下面的规则很显然
+```
+x1 => x2, y1 => y2  可以推得 {f1:x1,f2:x2} => {f1:x2,f2:y2}
+```
+如  target: {a:string,b:number} => source: { a: string, b: number}
+
+另一个规则就是 target不能缺少source里的member,如下就会产生错误
+```ts
+function distance(p: {x:number,y:number}){
+  return p.x*p.x + p.y*p.y
+}
+distance({x:1}) // error
+```
+这里的target为{x:number} 而source 为{x:number,y:number} ，target里缺少source的y会导致程序出现runtime error。
+
+另一个规则也比较显然
+target里在包含了source所有的属性之外还可以包含source之外的属性
+```ts
+function distance(p: {x:number,y:number}){
+  return p.x*p.x + p.y*p.y
+}
+distance({x:1,y:2,z:3}) // ok
+```
+上述的代码并不会产生runtime error，所以这条规则似乎也很显然
+#### exact type
+但是有时候我们不希望我们的对象有额外的属性，一个常见的场景是object.assign的使用
+```ts
+function assign(x:{name: string}, y:{age: number}){
+  return Object.assign({},x,y);
+}
+const x = {name: 'yj'}
+const y = {age: 20, name: 'override'}
+assign(x, y) //我们不希望x的name被y的name覆盖掉，所以期望这里ts报错
+```
+flow对exact object type进行了支持，保证传入的参谋没有额外属性
+```
+/* @flow */
+function assign(x:{name: string}, y:{|age: number|}){
+  return Object.assign({},x,y);
+}
+const x = {name: 'yj'}
+const y = {age: 20, name: 'override'}
+assign(x, y) //flow 会报错， Cannot call `assign` with `y` bound to `y` because property `name` is missing in object type [1] but exists in object literal [2].
+References:
+```
+
 
 ### depth subtyping
 
@@ -412,5 +463,9 @@ typescript同时支持subtyping和generic，如何选择使用generic还是subty
 * 
 ## assignment 赋值兼容性
 
+
+### typescript仍然不支持的功能
+#### refinement types  pr见https://github.com/microsoft/TypeScript/pull/29317
+一个常见的场景
 
 
