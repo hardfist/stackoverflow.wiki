@@ -116,7 +116,7 @@ function method(value: { prop?: string }) {
 ```
 flow和ts在这里采用了两种策略，ts更加乐观，默认函数没有副作用，这可能导致runtime error,但是flow更加悲观，默认存在副作用，导致typecheck error这可能导致很多无谓的判断，一个倾向于completeness，一个倾向于sound
 其他方式，支持副作用标注，如果我们可以标注函数的副作用，就可以得到更合理的type check
-```
+```ts
 function fn(arg: { x: string | null }) {
     if (arg.x !== null) {
         alert(arg);
@@ -130,6 +130,42 @@ pure function alert(a:any)  {
 更加详细的讨论见
 https://github.com/microsoft/TypeScript/issues/9998
 https://github.com/Microsoft/TypeScript/issues/7770
+```
+
+### type guard
+typescript通过 type guard来进行narrowing控制，ts内置了如下的type guard
+* typeof 
+```ts
+function printAll(strs: string | string[] | null) {
+    if (typeof strs === "object") {
+        for (const s of strs) {
+            console.log(s)
+        }
+    }
+    else if (typeof strs === "string") {
+        console.log(strs)
+    }
+    else {
+        // do nothing
+    }
+}
+* truth narrowing
+除了`0`|`NaN`|`""`|`0n`|`null`|`undefined`如下几个value为falsy value，其他都是truth value，ts可以通过truth 判定来进行narrowing
+```
+function printAll(strs: string | string[] | null|undefined) {
+    if (strs) {
+      if(typeof strs === 'object'){ // 这里的strs被收敛到truthy value即 string | string[]
+        for (const s of strs) {
+            console.log(s)
+        }
+     }
+    }
+    else if (typeof strs === "string") {
+        console.log(strs)
+    }
+}
+```
+* 
 ```
 ### algebraic data types && pattern match
 
