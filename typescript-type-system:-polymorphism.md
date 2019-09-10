@@ -352,8 +352,32 @@ console.log(depth(root))
 > A fully-sound type system built on top of existing JS syntax is simply a fool's errand; it cannot be done in a way that produces a usable programming language. Even Flow doesn't do this (people will claim that it's sound; it isn't; they make trade-offs in this area as well).
 JS runtime behavior is extremely hostile toward producing a usable sound type system. Getters can return a different value each time they're invoked. The valueOf and toString functions are allowed to do literally anything they want; it's possible that the expression x + y produces a nondeterministic type due to this. The delete operator has side effects which are extremely difficult to describe with a type system. Arrays can be sparse. An object with a own property of type undefined behaves differently from an object with a prototype property of the same value. What could even be done about code like const x = { ["to" + "String"]: 42 } + "oops"; (disallow all computed property names? disallow all primitive values? disallow operator + except when you've... done what, exactly)?
 ### structural typing && nominal typing
+大部分面向对象的语言都是nominal typing的，这意味着即使两个类型的结构相同，也互不相容
+```flow
+class Foo {
+  method(input: string): number { ... }
+}
+class Bar {
+  method(input: string): number { ... }
+}
+let foo: Foo = new Bar(); // ERROR
+```
+这里的Foo和Bar虽然结构相同由于不是同一个class name，所以并不相容
+而对于structual typing,只进行结构比较，并不关心name，所以下述代码在ts里并不会报错
+```
+class Foo {
+  method(input: string): number { ... }
+}
+class Bar {
+  method(input: string): number { ... }
+}
+let foo: Foo = new Bar(); // Okay.
+```
+而flow的做法和typescript不同，其对class采用了nominal typing而对普通的对象和function采用了structural typing
+typescript暂时并不支持nominal typing,但可以通过其他方式进行模拟 https://basarat.gitbooks.io/typescript/docs/tips/nominalTyping.html
 ### depth subtyping
 ### width subtyping
+### type variance
 
 ## bounded parametric polymorphism
 typescript同时支持subtyping和generic，如何选择使用generic还是subtyping
