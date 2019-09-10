@@ -406,9 +406,10 @@ target => source
 * generic type
 
 ### width subtyping
-对于structual types，下面的规则很显然
+对于structual types，
+比较两个对象的是否类型兼容，我们只需要检查两个对象的类型是否相同（这里是===并不是 =>,对于=>的讨论见depth subtyping)。
 ```
-x1 => x2, y1 => y2  可以推得 {f1:x1,f2:x2} => {f1:x2,f2:y2}
+即 {a:T1,b:T2 } => { a:T1,b:T2}
 ```
 如  target: {a:string,b:number} => source: { a: string, b: number}
 
@@ -466,7 +467,54 @@ assign(x, {age: 20, name: 'override'}) //我们不希望x的name被y的name覆�
 
 
 ### depth subtyping
+如果我们有如下两个class
+```ts
+class Person { name: string }
+class Employee extends Person { department: string }
+```
+可知Employee是Person的subtype Employee => Person
+将Employee赋值给Person的
+```ts
+class Person { name: string }
+class Employee extends Person { department: string }
 
+var employee: Employee = new Employee;
+var person: Person = employee; // OK
+```
+但是能否将包含Employee属性的对象赋值给包含Person属性的对象呢，考虑下述case
+```
+class Person { name: string }
+class Employee extends Person { department: string }
+
+var employee: { who: Employee } = { who: new Employee };
+var person: { who: Person } = employee; 
+```
+上述代码，在flow里是出错的，在typescript是通过的，显然在这里ts和flow又采取了不同的策略，实际上flow策略更加安全，如如下代码
+虽然在ts里正常通过，但是实际上会导致runtime error
+```
+class Person {
+  name: string
+  constructor() {
+    this.name = 'person'
+  }
+
+}
+class Employee extends Person {
+  constructor(public department: string) {
+    super();
+  }
+}
+
+var employee: { who: Employee } = { who: new Employee('department') };
+var person: { who: Person } = employee;
+person.who = new Person
+
+employee.who.department.toUpperCase(); // runtime error
+```
+这里出错的根源在于person和employee是mutable的，如果他们是immutable的，那么person.who = new Person
+这步操作就会被禁止，也就不会导致runtime error,结论就是在mutation情况下，depth subtyping 会导致unsound
+
+事实上typescript
 ### type variance
 
 ## bounded parametric polymorphism
