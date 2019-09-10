@@ -345,7 +345,7 @@ console.log(depth(root))
 ## subtyping polymorphism（子类型）
 ### soundness && completeness
 在类型系统中
-* `soundness`指type checker能够捕捉所有的在运行时可能发生的error，这可能reject一些运行时不会发生error的代码
+* `soundness`指type checker能够reject所有的在运行时可能发生error的代码，这可能导致reject一些运行时不会发生error的代码，即
 * `completeness`指type checker只捕获运行时可能发生error的代码，这可能导致有一些运行时可能产生error的代码，运行时无法捕获
 理想的情况当然是type checker即是sound也是complete，但这是不可能实现的，只能在两者中国做tradeoff，事实上typescript即不sound也不completeness。事实上受限于javascript 的本身缺陷，基于javascript的type checker几乎不可能做到sound，理由如下
 
