@@ -149,6 +149,7 @@ function printAll(strs: string | string[] | null) {
         // do nothing
     }
 }
+```
 * truth narrowing
 除了`0`|`NaN`|`""`|`0n`|`null`|`undefined`如下几个value为falsy value，其他都是truth value，ts可以通过truth 判定来进行narrowing
 ```
@@ -166,7 +167,61 @@ function printAll(strs: string | string[] | null|undefined) {
     }
 }
 ```
-* 
+* equality narrowing
+```
+function foo(x: string | number, y: string | boolean) {
+    if (x === y) {
+        // 通过相等判定，x和y只能都为string
+        x.toUpperCase();
+        
+        y.toLowerCase();
+        
+    }
+    else {
+        console.log(x);
+                    
+        console.log(y);
+                    
+    }
+}
+```
+* instance narrowing
+```
+function logValue(x: Date | string) {
+    if (x instanceof Date) {
+        console.log(x.toUTCString());
+                    
+    }
+    else {
+        console.log(x.toUpperCase());
+                    
+    }
+}
+```
+* assignment narrowing
+```
+function foo() {
+    let x: string | number | boolean;
+
+    x = Math.random() < 0.5;
+
+    console.log(x);
+                
+
+    if (Math.random() < 0.5) {
+        x = "hello";
+        console.log(x.toUpperCase()); // narrow 为string
+                    
+    }
+    else {
+        x = 100;
+        console.log(x.toFixed()); // narrow为number
+                    
+    }
+
+    return x;
+           
+}
 ```
 ### algebraic data types && pattern match
 
