@@ -87,7 +87,7 @@ function padLeft(padding: number | string, input: string) {
     return padding + input; // 此时padding的类型被narrowing为string了 
 }
 ```
->  side effect
+#### side effect
 如果control flow含有函数调用，那么可能破坏control flow analysis,若1处虽然ts帮我们推断了arg.x不为null，但是由于alert存在副作用运行时还是可能为null，导致运行时程序挂掉
 ```ts
 function fn(arg: { x: string | null }) {
