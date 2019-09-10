@@ -638,8 +638,34 @@ console.log(g({x:1,y:2,z:3})// ok
 console.log(f({x:1,y:2})) // 结果为NaN,因为 p.z为undefined
 ```
 因此ts在2.6之后，在开启strictFunctionTypes=true的情况下，函数参数变为了contravariant了则更加安全了。
+
+这个规则也可以推理不同参数的函数的subtying情况,
+首先考察tuple的subtyping问题
+```ts
+let tuple = [1,2] as [number,number];
+let tuple2 = [1,2,3] as [number,number,number]
+
+let t1: typeof tuple = tuple2; // ok
+let t2: typeof tuple2 = tuple; // error because t2[2].toFixed() will cause runtime error
+```
+可知 t2 => t1 即tuple长度大的是长度小的子类型
+由于ts的多参函数实际可以视为tuple,且function是逆变的，因此可以推得参数少的可以赋值给参数多的
+```
+function add1(x:number,y:number){
+  return x+y;
+}
+function add2(x:number,y:number,z:number){
+  return x+y+z
+}
+let f1: typeof add2 = add1; // ok，because [number,number,number] => [number,number]  and function contravariant
+let f2: typeof add1 = add2; // error
+```
+
 ## bounded parametric polymorphism
 typescript同时支持subtyping和generic，如何选择使用generic还是subtyping
+
+
+
 * subtyping可能需要类型转换
 * 
 ## assignment 赋值兼容性
