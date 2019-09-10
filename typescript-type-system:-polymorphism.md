@@ -303,6 +303,17 @@ function getArea(shape: Shape) {
     }
 }
 ```
+基于discriminant union我们实际上实现了ADT(algebraic data type)， 在其他的functional programming language里ADT和pattern match配合起来，有着惊人的表达能力,如haskell计算一个树高
+```hs
+data Tree = Empty
+          | Leaf Int
+          | Node Tree Tree
+
+depth :: Tree -> Int
+depth Empty = 0
+depth (Leaf n) = 1
+depth (Node l r) = 1 + max (depth l) (depth r)
+```
 ## parametric polymorphism （泛型）
 ### higher kinked type & monad
 
