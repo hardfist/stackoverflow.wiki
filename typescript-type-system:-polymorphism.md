@@ -224,9 +224,9 @@ function foo() {
     return x;
            
 }
+```
 * user-defined type guard
 ```
-
 interface Foo {
     foo: number;
     common: string;
@@ -367,12 +367,6 @@ function depth(tree: Tree):number{
 
 console.log(depth(root))
 ```
-## parametric polymorphism （泛型）
-### higher kinked type & monad
-
-### f-bounded polymorphism
-
-
 ## subtyping polymorphism（子类型）
 ### soundness && completeness
 在类型系统中
@@ -700,8 +694,11 @@ const res = a();
 
 ```
 这里虽然void 既不是string的subtype又不是supertype，但是这里仍然能够通过检查，这里ts故意为之见https://github.com/Microsoft/TypeScript/wiki/FAQ#why-are-functions-returning-non-void-assignable-to-function-returning-void， 但在flow里是通不过类型检查的
-## bounded parametric polymorphism
-typescript同时支持subtyping和generic，如何选择使用generic还是subtyping
+
+## parametric polymorphism （泛型）
+### higher kinked type & monad
+### bounded parametric polymorphism
+### f-bounded polymorphism
 
 
 
