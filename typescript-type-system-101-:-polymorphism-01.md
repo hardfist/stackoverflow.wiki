@@ -1,3 +1,4 @@
+
 ## ad hoc polymorphism （重载）
 js因为是动态类型，本身不需要支持重载，直接对参数进行类型判断即可，但是ts为了保证类型安全，支持了函数签名的类型重载，即多个overload signatures和一个implementation signatures
 
@@ -696,9 +697,16 @@ const res = a();
 这里虽然void 既不是string的subtype又不是supertype，但是这里仍然能够通过检查，这里ts故意为之见https://github.com/Microsoft/TypeScript/wiki/FAQ#why-are-functions-returning-non-void-assignable-to-function-returning-void， 但在flow里是通不过类型检查的
 
 ## parametric polymorphism （泛型）
+### variadic kinds
 ### higher kinked type & monad
 ### bounded parametric polymorphism
 ### f-bounded polymorphism
+### recursive type
+
+## assignability
+### algebraic assignability
+### weaktype && apparent type
+### widening
 
 
 
