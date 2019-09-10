@@ -513,8 +513,7 @@ assign(x, y) // 绕过ecf检查
 class Person { name: string }
 class Employee extends Person { department: string }
 ```
-可知Employee是Person的subtype Employee => Person
-将Employee赋值给Person的
+可知Employee是Person的subtype，即Employee => Person，我们可以将Employee赋值给Person的
 ```ts
 class Person { name: string }
 class Employee extends Person { department: string }
@@ -523,7 +522,7 @@ var employee: Employee = new Employee;
 var person: Person = employee; // OK
 ```
 但是能否将包含Employee属性的对象赋值给包含Person属性的对象呢，考虑下述case
-```
+```ts
 class Person { name: string }
 class Employee extends Person { department: string }
 
