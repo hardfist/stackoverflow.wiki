@@ -375,8 +375,22 @@ let foo: Foo = new Bar(); // Okay.
 ```
 而flow的做法和typescript不同，其对class采用了nominal typing而对普通的对象和function采用了structural typing
 typescript暂时并不支持nominal typing,但可以通过其他方式进行模拟 https://basarat.gitbooks.io/typescript/docs/tips/nominalTyping.html, 事实上有一个pr正在个typescript添加nominal typing的支持https://github.com/microsoft/TypeScript/pull/33038
-### depth subtyping
+
+### subtype && assignment
+typescript里的subtype和assignment在大部分情况下等价，我们后续讨论不区分assignment和subtype
+```
+So far, we’ve used “compatible”, which is not a term defined in the language spec. In TypeScript, there are two kinds of compatibility: subtype and assignment. These differ only in that assignment extends subtype compatibility with rules to allow assignment to and from any, and to and from enum with corresponding numeric values.
+```
+事实上typescript大部分都是assignment compatibility检测，即使是在extends的场景如 A extends B ? X : Y 这里检查的是A和B的assignment compatibility。
+> Different places in the language use one of the two compatibility mechanisms, depending on the situation. For practical purposes, type compatibility is dictated by assignment compatibility, even in the cases of the implements and extends clauses.
+
+### structural assignability
+由于ts暂时不支持nominal subtyping, 我们主要讨论structural，重点讨论object和function的subtyping问题
+
 ### width subtyping
+
+### depth subtyping
+
 ### type variance
 
 ## bounded parametric polymorphism
