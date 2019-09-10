@@ -224,7 +224,85 @@ function foo() {
 }
 ```
 ### algebraic data types && pattern match
+上面提到的narrowing只适用于简单的类型如string，boolean，number之类，通常我们可能需要处理更加复杂的类型如不同结构的对象，我们typescript可以通过discriminated union来实现对复杂对象的narrowing操作，discriminated union通常由如下几部分组成
+* union: 是多个type的union
+* discriminant: union里的每个type都必须要有一个公共的type property
+* type guard: 通过对公共的type property进行type check来实现narrowing
+```ts
+interface Circle {
+    kind: "circle";
+    radius: number;
+}
 
+interface Square {
+    kind: "square";
+    sideLength: number;
+}
+
+type Shape = Circle | Square;
+
+//cut
+function getArea(shape: Shape) {
+    switch (shape.kind) {
+        case "circle":
+            return Math.PI * shape.radius ** 2;
+        case "square":
+            return shape.sideLength ** 2;
+    }
+}
+```
+#### exhaustive check
+如我们此时新添加了一个shape类型 type Shape = Circle | Square | Rectangle, typescript会自动告诉我们getArea里需要添加对新加类型的处理
+```ts
+interface Circle {
+    kind: "circle";
+    radius: number;
+}
+
+interface Square {
+    kind: "square";
+    sideLength: number;
+}
+interface Rectangle {
+    kind: 'rectangle',
+    width: number;
+    height: number;
+}
+type Shape = Circle | Square | Rectangle;
+
+//cut
+// 在开了noimplicitReturn:true情况下，会提示我们Not all code paths return a value.ts(7030)
+function getArea(shape: Shape) { 
+
+    switch (shape.kind) {
+        case "circle":
+            return Math.PI * shape.radius ** 2;
+        case "square":
+            return shape.sideLength ** 2;
+    }
+}
+```
+当然我们也可以通过never直接进行检测
+```ts
+function assertNever(x: never): never {
+    throw new Error("Unexpected object: " + x);
+}
+//cut
+function getArea(shape: Shape) {
+    switch (shape.kind) {
+        case "circle":
+            return Math.PI * shape.radius ** 2;
+        case "square":
+            return shape.sideLength ** 2;
+        /*
+        case 'rectangle':
+            return shape.height * shape.width;
+        */
+        default:
+            return assertNever(shape); // 这里会type error,提示我们rectangle无法赋值给never
+    }
+}
+```
 ## parametric polymorphism （泛型）
 ### higher kinked type & monad
 
