@@ -439,7 +439,7 @@ target => source
 
 ### width subtyping
 对于structual types，
-比较两个对象的是否类型兼容，我们只需要检查两个对象的类型是否相同（这里是===并不是 =>,对于=>的讨论见depth subtyping)。
+比较两个对象的是否类型兼容，我们只需要检查两个对象的所有属性的类型是否相同（这里是===并不是 =>,对于对象属性的=>的讨论见depth subtyping)。
 ```
 即 {a:T1,b:T2 } => { a:T1,b:T2}
 ```
