@@ -538,6 +538,58 @@ employee_list[0].department.toUpperCase();
 ```
 而flow的数组是invariant则更为安全
 ### type variance
+简单介绍下各种type variance
+我们有三个类
+```
+class Noun {x:string}
+class City extends Noun {y:string}
+class SanFrancisco extends City {z:string} 
+ 
+// 由于ts的class是structual typing，所以
+class A{}
+class B extends A{} 中A =>B && B=>A ,A和B是等价的，所以需要额外加成员来区分，
+在flow里就不用了
+```
+可以得知 SanFrancisco => City => Noun
+City是Noun的subtype， Noun是City的supertype
+ts不支持type variance标注，我们这里使用flow来说明
+* invariance
+```ts
+function method(value: InvariantOf<City>) {...}
+
+method(new Noun());         // error...
+method(new City());         // okay
+method(new SanFrancisco()); // error...
+```
+invariance 不接受supertype和subtypes
+
+* covariance
+```ts
+function method(value: CovariantOf<City>) {...}
+method(new Noun());         // error...
+method(new City());         // okay
+method(new SanFrancisco()); // okay
+```
+covariance接受subtype不接受supertype
+* congtravariance
+```ts
+function method(value: ContravariantOf<City>) {...}
+
+method(new Noun());         // okay
+method(new City());         // okay
+method(new SanFrancisco()); // error...
+```
+contravariance 接受supertype但不接受subtype
+
+* bivarance
+```ts
+function method(value: BivariantOf<City>) {...}
+method(new Noun());         // okay
+method(new City());         // okay
+method(new SanFrancisco()); // okay
+```
+bivarance即接受supertype也接受subtype
+事实上flow对于对象属性和数组都是invariant的，而ts对于对象和数组都是coviant的
 
 ## bounded parametric polymorphism
 typescript同时支持subtyping和generic，如何选择使用generic还是subtyping
