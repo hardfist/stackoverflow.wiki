@@ -71,9 +71,50 @@ len(t); // 没问题了
 ```
 因此多用union少用overload吧
 
-### narrowing
-当使用union来实现函数重载时，narrowing可以帮助我们保证我们的实现更加安全。
+### control flow analysis && narrow
+当使用union来实现函数重载时，ts可以通过control flow analysis，将union type narrowing到某个具体的类型，可以帮助我们保证我们的实现更加安全。
+```ts
+function padLeft(padding: number | string, input: string) {
+    return new Array(padding + 1).join(" ") + input; // 报错，string + 1 不合法
+}
+```
+narrowing to rescue
+```
+function padLeft(padding: number | string, input: string) {
+    if (typeof padding === "number") {
+        return new Array(padding + 1).join(" ") + input;
+    }
+    return padding + input; // 此时padding的类型被narrowing为string了 
+}
+```
+>  side effect
+如果control flow含有函数调用，那么可能破坏control flow analysis,若1处虽然ts帮我们推断了arg.x不为null，但是由于alert存在副作用运行时还是可能为null，导致运行时程序挂掉
+```
+function fn(arg: { x: string | null }) {
+    if (arg.x !== null) {
+        alert(arg);
+        console.log(arg.x.substr(3)); //1. 这里的arg.x被设置为null了，所以这里会导致runtime error
+    }
+}
+function alert(a:any) {
+    a.x = null;
+}
 
+```
+flow的策略于此相反
+```
+// @flow
+function otherMethod() { /* ... */ }
+
+function method(value: { prop?: string }) {
+  if (value.prop) {
+    otherMethod(); // flow认为otherMethod可能含有副作用，所以invlidate refinement
+    // $ExpectError
+    value.prop.charAt(0); // type check error
+  }
+}
+```
+flow和ts在这里采用了两种策略，ts更加乐观，默认函数没有副作用，这可能导致runtime error,但是flow更加悲观，默认存在副作用，导致typecheck error这可能导致很多无谓的判断，一个倾向于completeness，一个倾向于sound
 ### algebraic data types && pattern match
 
 ## parametric polymorphism （泛型）
