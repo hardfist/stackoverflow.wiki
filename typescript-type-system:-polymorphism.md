@@ -440,16 +440,28 @@ const x = {name: 'yj'}
 const y = {age: 20, name: 'override'}
 assign(x, y) //我们不希望x的name被y的name覆盖掉，所以期望这里ts报错
 ```
-flow对exact object type进行了支持，保证传入的参谋没有额外属性
+flow对exact object type进行了支持，保证传入的参数没有额外属性
 ```
 /* @flow */
-function assign(x:{name: string}, y:{|age: number|}){
+function assign(x:{name: string}, y:{|age: number|}){ // {||}表示exact object type
   return Object.assign({},x,y);
 }
 const x = {name: 'yj'}
 const y = {age: 20, name: 'override'}
 assign(x, y) //flow 会报错， Cannot call `assign` with `y` bound to `y` because property `name` is missing in object type [1] but exists in object literal [2].
 References:
+```
+但是ts尚未支持exact types,有相关pr https://github.com/microsoft/TypeScript/pull/28749
+ts采取了另外一种方式来处理exact type的问题
+ts对于object literal type进行了EPC(exact property check)
+下述代码实际上是会报错的
+```
+function assign(x:{name: string}, y:{age: number}){
+  return Object.assign({},x,y);
+}
+const x = {name: 'yj'}
+const y = {age: 20, name: 'override'}
+assign(x, {age: 20, name: 'override'}) //我们不希望x的name被y的name覆盖掉，所以期望这里ts报错
 ```
 
 
