@@ -231,7 +231,7 @@ function foo() {
 }
 ```
 * user-defined type guard
-```
+```ts
 interface Foo {
     foo: number;
     common: string;
