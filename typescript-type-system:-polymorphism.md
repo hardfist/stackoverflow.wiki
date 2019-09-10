@@ -79,7 +79,7 @@ function padLeft(padding: number | string, input: string) {
 }
 ```
 narrowing to rescue
-```
+```ts
 function padLeft(padding: number | string, input: string) {
     if (typeof padding === "number") {
         return new Array(padding + 1).join(" ") + input;
@@ -89,7 +89,7 @@ function padLeft(padding: number | string, input: string) {
 ```
 >  side effect
 如果control flow含有函数调用，那么可能破坏control flow analysis,若1处虽然ts帮我们推断了arg.x不为null，但是由于alert存在副作用运行时还是可能为null，导致运行时程序挂掉
-```
+```ts
 function fn(arg: { x: string | null }) {
     if (arg.x !== null) {
         alert(arg);
@@ -102,7 +102,7 @@ function alert(a:any) {
 
 ```
 flow的策略于此相反
-```
+```flow
 // @flow
 function otherMethod() { /* ... */ }
 
@@ -115,6 +115,22 @@ function method(value: { prop?: string }) {
 }
 ```
 flow和ts在这里采用了两种策略，ts更加乐观，默认函数没有副作用，这可能导致runtime error,但是flow更加悲观，默认存在副作用，导致typecheck error这可能导致很多无谓的判断，一个倾向于completeness，一个倾向于sound
+其他方式，支持副作用标注，如果我们可以标注函数的副作用，就可以得到更合理的type check
+```
+function fn(arg: { x: string | null }) {
+    if (arg.x !== null) {
+        alert(arg);
+        console.log(arg.x.substr(3)); //1. 这里的arg.x被设置为null了，所以这里会导致runtime error
+    }
+}
+// 假想的语法，没有支持
+pure function alert(a:any)  {
+    a.x = null;
+}
+更加详细的讨论见
+https://github.com/microsoft/TypeScript/issues/9998
+https://github.com/Microsoft/TypeScript/issues/7770
+```
 ### algebraic data types && pattern match
 
 ## parametric polymorphism （泛型）
