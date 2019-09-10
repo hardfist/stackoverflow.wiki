@@ -71,6 +71,11 @@ len(t); // 没问题了
 ```
 因此多用union少用overload吧
 ## parametric polymorphism （泛型）
+### higher kinked type & monad
+
 
 ## subtyping （子类型）
+
+
+## bounded parametric polymorphism
 
