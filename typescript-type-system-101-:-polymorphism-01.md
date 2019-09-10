@@ -134,10 +134,10 @@ function fn(arg: { x: string | null }) {
 pure function alert(a:any)  {
     a.x = null;
 }
+```
 更加详细的讨论见
 https://github.com/microsoft/TypeScript/issues/9998
 https://github.com/Microsoft/TypeScript/issues/7770
-```
 
 ### type guard
 typescript通过 type guard来进行narrowing控制，ts内置了如下的type guard
