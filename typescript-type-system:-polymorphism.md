@@ -224,6 +224,37 @@ function foo() {
     return x;
            
 }
+* user-defined type guard
+```
+
+interface Foo {
+    foo: number;
+    common: string;
+}
+
+interface Bar {
+    bar: number;
+    common: string;
+}
+
+function isFoo(arg: any): arg is Foo {
+    return arg.foo !== undefined;
+}
+
+
+function doStuff(arg: Foo | Bar) {
+    if (isFoo(arg)) {
+        console.log(arg.foo); // OK
+        console.log(arg.bar); // Error!
+    }
+    else {
+        console.log(arg.foo); // Error!
+        console.log(arg.bar); // OK
+    }
+}
+
+doStuff({ foo: 123, common: '123' });
+doStuff({ bar: 123, common: '123' });
 ```
 ### algebraic data types && pattern match
 上面提到的narrowing只适用于简单的类型如string，boolean，number之类，通常我们可能需要处理更加复杂的类型如不同结构的对象，我们typescript可以通过discriminated union来实现对复杂对象的narrowing操作，discriminated union通常由如下几部分组成
