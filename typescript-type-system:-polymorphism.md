@@ -314,6 +314,26 @@ depth Empty = 0
 depth (Leaf n) = 1
 depth (Node l r) = 1 + max (depth l) (depth r)
 ```
+上面的算法用ts表述如下,稍显累赘
+```ts
+type Tree = TreeNode | null;
+class TreeNode{
+  constructor(public left: Tree = null, public right: Tree = null){
+  }
+}
+const root = new TreeNode(new TreeNode(new TreeNode), new TreeNode());
+
+function depth(tree: Tree):number{
+  if(tree === null){
+    return 0;
+  }else{
+    return 1 + Math.max(depth(tree.left), depth(tree.right))
+  }
+}
+
+
+console.log(depth(root))
+```
 ## parametric polymorphism （泛型）
 ### higher kinked type & monad
 
