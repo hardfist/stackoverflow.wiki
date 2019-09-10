@@ -69,6 +69,7 @@ function len(x: any[] | string) {
 let t = Math.random() > 0.5 ? "hello" : [0]
 len(t); // 没问题了
 ```
+因此多用union少用overload吧
 ## parametric polymorphism （泛型）
 
 ## subtyping （子类型）
