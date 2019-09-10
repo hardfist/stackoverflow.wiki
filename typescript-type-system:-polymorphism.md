@@ -346,4 +346,7 @@ console.log(depth(root))
 
 ## bounded parametric polymorphism
 
+## assignment 赋值兼容性
+
+
 
