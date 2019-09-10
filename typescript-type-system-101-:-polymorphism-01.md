@@ -697,6 +697,7 @@ const res = a();
 这里虽然void 既不是string的subtype又不是supertype，但是这里仍然能够通过检查，这里ts故意为之见https://github.com/Microsoft/TypeScript/wiki/FAQ#why-are-functions-returning-non-void-assignable-to-function-returning-void， 但在flow里是通不过类型检查的
 
 ## parametric polymorphism （泛型）
+### conditional type 
 ### variadic kinds
 ### higher kinked type & monad
 ### bounded parametric polymorphism
