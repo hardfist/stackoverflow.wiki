@@ -403,8 +403,10 @@ class Bar {
 }
 let foo: Foo = new Bar(); // Okay.
 ```
-而flow的做法和typescript不同，其对class采用了nominal typing而对普通的对象和function采用了structural typing
-typescript暂时并不支持nominal typing,但可以通过其他方式进行模拟 https://basarat.gitbooks.io/typescript/docs/tips/nominalTyping.html, 事实上有一个pr正在个typescript添加nominal typing的支持https://github.com/microsoft/TypeScript/pull/33038
+而flow的做法和typescript不同，其对class采用了nominal typing而对普通的对象和function采用了structural typing,
+typescript暂时并不支持nominal typing,
+但可以通过其他方式进行模拟 https://basarat.gitbooks.io/typescript/docs/tips/nominalTyping.html, 
+事实上有一个pr正在个typescript添加nominal typing的支持https://github.com/microsoft/TypeScript/pull/33038
 
 ### subtype && assignment
 typescript里的subtype和assignment在大部分情况下等价，我们后续讨论不区分assignment和subtype
