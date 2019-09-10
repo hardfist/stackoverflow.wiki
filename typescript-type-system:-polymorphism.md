@@ -70,12 +70,22 @@ let t = Math.random() > 0.5 ? "hello" : [0]
 len(t); // 没问题了
 ```
 因此多用union少用overload吧
+
+### narrowing
+当使用union来实现函数重载时，narrowing可以帮助我们保证我们的实现更加安全。
+
+### algebraic data types && pattern match
+
 ## parametric polymorphism （泛型）
 ### higher kinked type & monad
 
+### f-bounded polymorphism
+
 
 ## subtyping （子类型）
-
+### depth subtyping
+### width subtyping
 
 ## bounded parametric polymorphism
+
 
