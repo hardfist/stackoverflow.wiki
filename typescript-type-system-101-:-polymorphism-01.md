@@ -707,7 +707,7 @@ const res = a();
 ## assignability
 ### algebraic assignability
 ### weaktype && apparent type
-### widening
+### widening && fresh literal types
 
 
 
